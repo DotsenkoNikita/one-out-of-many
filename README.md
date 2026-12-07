@@ -3,10 +3,15 @@ This repository contains an educational implementation of the [one-out-of-many P
 This protocol proves that one of the commitments in the commitment ring opens to zero.
 ## General information
 All computation implemented on curve25519, with using RistrettoPoint group from curve25519_dalek lib.
+
 General goal: comparison between general way of proving, and specific situation, when prover knows openings of all commitments in the commitment ring. 
+
 Further, we call the general way as "generic" and the specific as "known". 
+
 "Generic" prover computes the first message, especially c_d values, as multi-exponential, for all N points of ring.
+
 "Known" prover mostly works with scalars, instead of multi-exponential. It uses Lagrange interpolation to computes coefficients of the polynomials d(x) and φ(x)», and then computes c_d_k as Com_ck(d_k, phi_k+ρ_k). 
+
 This implementation uses Fiat-Shamir transformation, so the protocol is non-interactive.
 ## The project structure
 Project contains 11 main files:
