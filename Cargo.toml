@@ -2,15 +2,18 @@
 name = "one_of_many"
 version = "0.1.0"
 edition = "2024"
-
+description = "Educational implementation of One-out-of-Many Proofs (Groth–Kohlweiss) in Rust over Ristretto group, Curve25519"
 [dependencies]
 curve25519-dalek = { version = "5", features = ["rand_core", "zeroize"] }
 sha2 = "0.11"   
 rand = "0.10.1"
 thiserror = "2.0.18"
-criterion = "0.8.2"
-clap = { version = "4.6.4", features = ["derive"] }
 
+[dev-dependencies]
+criterion = "0.8.2"
+
+[lib]
+bench = false   
 
 [[bench]]
 name = "benches"
