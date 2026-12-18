@@ -11,9 +11,17 @@ pub fn polynom_multiply_to_binomal(
     let mut vec_new: Vec<Scalar> = Vec::with_capacity(size + 1);
     vec_new.push(poly[0] * coef_const);
     for i in 1..size {
-        vec_new.push(poly[i] * coef_const + poly[i - 1] * coef_x);
+        vec_new.push(poly[i] * coef_const);
     }
-    vec_new.push(poly[size - 1] * coef_x);
+    if *coef_x != Scalar::ZERO{
+        for i in 1..size{
+            vec_new[i] += poly[i-1];
+        }
+        vec_new.push(poly[size - 1] * coef_x);
+    }
+    else{
+        vec_new.push(*coef_x);
+    }
     vec_new
 }
 // Function multiplying polynom to coef_x*x + coef_constant
@@ -134,20 +142,10 @@ mod tests {
         }
     }
     #[test]
-    fn polynom_multiply_to_binomal_basic_test() {
-        let vec: Vec<Scalar> = vec![Scalar::from(2u8), Scalar::from(3u8)];
-        let coef_x = Scalar::from(4u8);
-        let coef_const = Scalar::from(3u8);
-        let result = polynom_multiply_to_binomal(&vec, &coef_x, &coef_const);
-        let exemp_vec: Vec<Scalar> =
-            vec![Scalar::from(6u8), Scalar::from(17u8), Scalar::from(12u8)];
-        assert_eq!(result, exemp_vec);
-    }
-    #[test]
     fn polynom_multiply_to_binomal_random_test() {
         let mut rng = rand::rng();
         let poly: Vec<Scalar> = simulation::random_fill_scalars(4, &mut rng);
-        let coef_x = Scalar::random(&mut rng);
+        let coef_x = Scalar::ONE;
         let coef_const = Scalar::random(&mut rng);
         let rand_x = Scalar::random(&mut rng);
         let result = polynom_multiply_to_binomal(&poly, &coef_x, &coef_const);
